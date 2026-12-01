@@ -4,10 +4,15 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "auth:generate": "auth generate --config ./src/auth/index.ts --output ./src/db/auth-schema.ts --adapter drizzle --dialect postgresql --yes",
+    "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.28",
     "@hono/node-server": "^2.1.3",
+    "better-auth": "^1.7.28",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.16",
@@ -16,6 +21,7 @@
   "devDependencies": {
     "@types/node": "^26.1.1",
     "@types/pg": "^8.23.1",
+    "auth": "^1.7.28",
     "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.0",
     "typescript": "^7.0.2"
